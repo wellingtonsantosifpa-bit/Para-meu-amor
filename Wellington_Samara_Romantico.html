@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wellington & Samara ❤️</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+  height: 100vh;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+  position: relative;
+  z-index: 10;
+}
+
+h1 {
+  font-size: 3em;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.heart {
+  position: absolute;
+  font-size: 2em;
+  pointer-events: none;
+}
+
+a {
+  color: #ee9ca7;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+a:hover {
+  color: #ff69b4;
+  transform: scale(1.1);
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>💖 Wellington & Samara 💖</h1>
+  <div class="card">
+    <h2>Desde 29/05/2025 ❤️</h2>
+    <p>Quando meus olhos encontraram os seus pela primeira vez, bem ali, exatamente bem ali, eu definitivamente encontrei a mulher mais linda que se possa imaginar. Pois tinha acabado de conhecer a dona do sorriso que me fez nunca mais ser o mesmo. Conheci o amor da minha vida. De fato, te amo, amor!</p>
+    <p><a href="https://www.youtube.com/results?search_query=Ed+Sheeran+Thinking+Out+Loud">🎵 Nossa Música</a></p>
+    <h3>Para sempre, Wellington ❤️ Samara</h3>
+  </div>
+</div>
+
+<script>
+const hearts = ['❤️', '💕', '💖', '💗', '💝', '💘'];
+
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+  
+  const startX = Math.random() * window.innerWidth;
+  const startY = Math.random() * window.innerHeight;
+  
+  heart.style.left = startX + 'px';
+  heart.style.top = startY + 'px';
+  
+  document.body.appendChild(heart);
+  
+  const speedX = (Math.random() - 0.5) * 3;
+  const speedY = Math.random() * 2 + 1;
+  const rotateSpeed = (Math.random() - 0.5) * 10;
+  
+  let x = startX;
+  let y = startY;
+  let rotation = 0;
+  
+  function animate() {
+    x += speedX;
+    y += speedY;
+    rotation += rotateSpeed;
+    
+    heart.style.left = x + 'px';
+    heart.style.top = y + 'px';
+    heart.style.transform = `rotate(${rotation}deg)`;
+    heart.style.opacity = 1 - (y / window.innerHeight);
+    
+    if (y < window.innerHeight && x > -50 && x < window.innerWidth + 50) {
+      requestAnimationFrame(animate);
+    } else {
+      heart.remove();
+    }
+  }
+  
+  animate();
+}
+
+// Cria corações continuamente
+setInterval(createHeart, 300);
+
+// Cria alguns corações iniciais
+for (let i = 0; i < 5; i++) {
+  setTimeout(createHeart, i * 100);
+}
+</script>
+</body>
+</html>
